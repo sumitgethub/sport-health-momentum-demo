@@ -9,8 +9,8 @@
 <title>Sport &amp; Health — Momentum</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
 
-</head>
-<body>
+<style>.design-selector{display:flex;justify-content:center;gap:5px;padding:5px;margin:0 auto 8px;width:max-content;background:#292d29;border:1px solid #545c50;border-radius:22px;font:14px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.design-selector a{padding:9px 17px;border-radius:18px;color:#c7cdbf;text-decoration:none}.design-selector a[aria-current=page]{background:#d6c2a0;color:#20281e;font-weight:600}.design-selector a:focus-visible{outline:2px solid #fff;outline-offset:2px}</style></head>
+<body><nav class="design-selector" aria-label="Choose design"><a href="/sport-health-momentum-demo/" aria-current="page">Design 1</a><a href="/sport-health-momentum-demo/design2/" >Design 2</a></nav>
 <iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Premium" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
 &lt;head&gt;
@@ -163,6 +163,16 @@
 
 * {
   box-sizing: border-box;
+}
+
+/* Keep the floating Page header&#x27;s clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] &gt; body {
+  padding-inline: var(--page-content-inline-inset);
 }
 
 html &gt; body {
@@ -402,6 +412,81 @@ pre code {
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
+}
+
+[data-codex-dashboard-annotation-hover],
+[data-codex-dashboard-annotation-hover] * {
+  cursor: var(--codex-dashboard-review-cursor, crosshair) !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection=&quot;available&quot;]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection=&quot;current&quot;],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  &gt; :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
 }
 
 .tooltip {
@@ -1521,6 +1606,25 @@ svg.lucide {
 .text-warning,
 .text-destructive {
   color: var(--destructive);
+}
+
+html:where([data-visualize-live]) &gt; body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
 }
 
 html&gt;body{padding:0}&lt;/style&gt;
@@ -2813,6 +2917,40 @@ html&gt;body{padding:0}&lt;/style&gt;
 
 #sport-health-concepts .sh-glass-concept .mp-separated .mp-trainer .mp-guided-training img{mask-image:linear-gradient(#000 93%,transparent 100%)}
 
+/* Design 2 is independently scoped; Design 1 keeps its existing rules. */
+#sport-health-concepts .d2-flow{font-size:14px}
+#sport-health-concepts .d2-flow .pt-heading p,#sport-health-concepts .d2-flow .sh-sub{font-size:14px}
+#sport-health-concepts .d2-flow .pt-help-copy{font-size:12px;line-height:1.5}
+#sport-health-concepts .d2-flow .pt-goal{padding:15px 0}
+#sport-health-concepts .d2-flow .pt-goal label{font-size:14px;gap:8px}
+#sport-health-concepts .d2-flow .pt-goal input{height:24px}
+#sport-health-concepts .d2-stops{display:flex;justify-content:space-between;color:var(--sh-muted);font-size:8px;padding:0 5px;opacity:.65;pointer-events:none}
+#sport-health-concepts .d2-days{display:grid;gap:10px}
+#sport-health-concepts .d2-day{padding:13px;background:var(--sh-surface);border:1px solid var(--sh-line);border-radius:15px}
+#sport-health-concepts .d2-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;min-height:32px}
+#sport-health-concepts .d2-day-head&gt;span{color:var(--sh-muted);font-size:12px;flex:1}
+#sport-health-concepts .d2-day-details{padding-top:12px}
+#sport-health-concepts .d2-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+#sport-health-concepts .d2-time{padding:10px 4px!important;border:1px solid var(--sh-line)!important;border-radius:8px;text-align:center;font-size:13px!important;color:var(--sh-ink)}
+#sport-health-concepts .d2-time[aria-pressed=true]{background:var(--sh-accent)!important;color:var(--sh-on)!important}
+#sport-health-concepts .d2-flow .pt-primary,#sport-health-concepts .d2-flow .pt-level{font-size:14px!important;min-height:44px}
+#sport-health-concepts .d2-flow .pt-level small{display:block;font-size:12px;color:var(--sh-muted);margin-top:4px}
+#sport-health-concepts .d2-photo-grid{display:grid;gap:14px;margin:20px 0}
+#sport-health-concepts .d2-photo-card{position:relative;isolation:isolate;display:flex;align-items:flex-end;overflow:hidden;width:100%;height:185px;border:1px solid var(--sh-line)!important;border-radius:20px;padding:18px!important;background:#343d32!important;color:#fff!important;text-align:left}
+#sport-health-concepts .d2-photo-card img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center top}
+#sport-health-concepts .d2-photo-card:after{content:&#x27;&#x27;;position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,#17211bea 100%)}
+#sport-health-concepts .d2-photo-card span{display:grid;gap:5px}
+#sport-health-concepts .d2-photo-card strong{font-size:24px;font-weight:550;line-height:1.1}
+#sport-health-concepts .d2-photo-card small{font-size:14px;color:#e1e6d9}
+#sport-health-concepts .d2-track{padding:18px;border:1px solid var(--sh-line);border-radius:18px;background:var(--sh-surface);margin-bottom:20px}
+#sport-health-concepts .d2-track p{font-size:14px;line-height:1.5;color:var(--sh-muted);margin:9px 0 15px}
+#sport-health-concepts .d2-after-action{margin-top:18px}
+#sport-health-concepts .d2-flow .sh-panel{padding:16px;margin:16px 0;font-size:14px;line-height:1.6}
+#sport-health-concepts .d2-flow .sh-panel p{margin:10px 0}
+#sport-health-concepts .d2-flow .sh-panel button+button{margin-top:12px}
+#sport-health-concepts .d2-flow .pt-joint strong{font-size:12px}
+#sport-health-concepts .d2-flow .sh-segment button[aria-pressed=true]{background:var(--sh-soft);color:var(--sh-accent)}
+
 &lt;/style&gt;
 &lt;div id=&quot;sport-health-concepts&quot; class=&quot;viz-carousel viz-dotted-background&quot; aria-label=&quot;Sport and Health redesign concepts&quot;&gt;
 &lt;section class=&quot;sh-stage&quot; data-variant=&quot;Momentum · Premium&quot; aria-label=&quot;Momentum Premium mobile app design&quot; hidden&gt;&lt;div class=&quot;sh-device&quot;&gt;&lt;div class=&quot;sh-app sh-momentum sh-session sh-premium-concept&quot; data-design=&quot;momentum-premium&quot; aria-label=&quot;Momentum Premium design&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;sh-concept&quot;&gt;Interactive design concept · Illustrative workouts &amp;amp; activity data&lt;/div&gt;&lt;/section&gt;
@@ -2830,6 +2968,83 @@ const workouts={&#x27;Seated&#x27;:[&#x27;Ankle Rotations Seated in Chair&#x27;,
 const screenNames=[&#x27;Home&#x27;,&#x27;Personal Trainer&#x27;,&#x27;Stretch Out&#x27;,&#x27;Run &amp; Become&#x27;,&#x27;Pregnancy &amp; New Mums&#x27;,&#x27;Skill Kids &amp; Fit Kids&#x27;,&#x27;Gym Equipment&#x27;,&#x27;Run History&#x27;,&#x27;Progress&#x27;,&#x27;Support&#x27;,&#x27;Profile&#x27;,&#x27;Subscription&#x27;];
 const screenRoutes=[&#x27;home&#x27;,&#x27;personal&#x27;,&#x27;stretch&#x27;,&#x27;run&#x27;,&#x27;mums&#x27;,&#x27;kids&#x27;,&#x27;equipment&#x27;,&#x27;history&#x27;,&#x27;progress&#x27;,&#x27;support&#x27;,&#x27;profile&#x27;,&#x27;subscription&#x27;];
 const apps=[];
+// Design 2 only. Documents from 9 December supersede the earlier draft.
+function isDesignTwo(app){return app.design===&#x27;momentum-design2&#x27;;}
+function d2State(app){
+ if(!app.d2){const pt=ptState(app);pt.days.forEach(d=&gt;{if(d.duration!==&#x27;rest&#x27;)d.duration=&#x27;60&#x27;;});app.d2={entry:&#x27;personal&#x27;,origin:&#x27;home&#x27;,lastMinutes:pt.days.map(()=&gt;60),runMuscles:[],runJoints:[],programme:&#x27;&#x27;,routine:&#x27;&#x27;,injured:null,activity:&#x27;all&#x27;};}
+ return app.d2;
+}
+const d2NormalSteps=[&#x27;personal&#x27;,&#x27;pt-schedule&#x27;,&#x27;pt-level&#x27;,&#x27;pt-areas&#x27;,&#x27;pt-muscles&#x27;,&#x27;pt-joints&#x27;,&#x27;pt-equipment&#x27;,&#x27;pt-trainer&#x27;,&#x27;pt-review&#x27;];
+const d2InjurySteps=[&#x27;pt-joints&#x27;,&#x27;pt-muscles&#x27;,&#x27;pt-equipment&#x27;,&#x27;personal&#x27;,&#x27;pt-schedule&#x27;,&#x27;pt-level&#x27;,&#x27;pt-areas&#x27;,&#x27;pt-trainer&#x27;,&#x27;pt-review&#x27;];
+function d2Steps(app){return d2State(app).entry===&#x27;injury&#x27;?d2InjurySteps:d2NormalSteps;}
+function d2Button(text,action,attrs=&#x27;&#x27;,cls=&#x27;pt-primary&#x27;){return `&lt;button type=&quot;button&quot; class=&quot;${cls} cursor-interaction&quot; data-d2-action=&quot;${action}&quot; ${attrs}&gt;${text}&lt;/button&gt;`;}
+function d2Chrome(app,step,title,desc,content){
+ const s=d2State(app),seq=d2Steps(app),idx=seq.indexOf(app.route.split(&#x27;:&#x27;)[0]);
+ return `&lt;div class=&quot;pt-flow d2-flow&quot;&gt;&lt;div class=&quot;pt-backline&quot;&gt;${d2Button(&#x27;Back&#x27;,&#x27;back&#x27;,&#x27;&#x27;,&#x27;pt-back&#x27;)}&lt;span&gt;${s.entry===&#x27;injury&#x27;?&#x27;Injury setup&#x27;:&#x27;Personal Trainer&#x27;}&lt;/span&gt;${d2Button(&#x27;Close&#x27;,&#x27;close&#x27;,&#x27;&#x27;,&#x27;pt-close&#x27;)}&lt;/div&gt;&lt;div class=&quot;pt-progress-meta&quot;&gt;&lt;span&gt;${ptStepNames[step]}&lt;/span&gt;&lt;span&gt;Step ${idx+1} of ${seq.length}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;pt-progress&quot; role=&quot;progressbar&quot; aria-label=&quot;Programme setup&quot; aria-valuemin=&quot;1&quot; aria-valuemax=&quot;9&quot; aria-valuenow=&quot;${idx+1}&quot;&gt;${seq.map((_,i)=&gt;`&lt;span class=&quot;${i&lt;=idx?&#x27;is-done&#x27;:&#x27;&#x27;}&quot;&gt;&lt;/span&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;pt-heading&quot;&gt;&lt;h1&gt;${title}&lt;/h1&gt;&lt;p&gt;${desc}&lt;/p&gt;&lt;/div&gt;${content}&lt;div class=&quot;pt-error&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pt-actions&quot;&gt;${d2Button(step===8?&#x27;Submit workout plan&#x27;:&#x27;Next&#x27;,step===8?&#x27;submit&#x27;:&#x27;next&#x27;,`data-step=&quot;${step}&quot;`)}&lt;p&gt;Design 2 preview · No account changes&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`;
+}
+function d2Goals(app){const s=ptState(app);return d2Chrome(app,0,&#x27;What matters&lt;br&gt;most to you?&#x27;,&#x27;Choose a clear step for each priority.&#x27;,`&lt;div class=&quot;pt-goals&quot;&gt;${ptGoals.map((goal,i)=&gt;`&lt;div class=&quot;pt-goal&quot;&gt;&lt;label for=&quot;d2-goal-${i}&quot;&gt;${goal}&lt;output&gt;${ptIntensity(s.goals[i])}&lt;/output&gt;&lt;/label&gt;&lt;input id=&quot;d2-goal-${i}&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;10&quot; value=&quot;${s.goals[i]}&quot; data-d2-input=&quot;goal&quot; data-index=&quot;${i}&quot; aria-label=&quot;${goal} priority&quot; aria-valuetext=&quot;${ptIntensity(s.goals[i])}&quot;/&gt;&lt;div class=&quot;d2-stops&quot; aria-hidden=&quot;true&quot;&gt;${Array.from({length:11},()=&gt;&#x27;&lt;span&gt;◆&lt;/span&gt;&#x27;).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`);}
+function d2Schedule(app){const s=ptState(app);return d2Chrome(app,1,&#x27;Your weekly plan.&#x27;,&#x27;Switch on the days you want to train. Choose an exact workout time.&#x27;,`&lt;div class=&quot;d2-days&quot;&gt;${s.days.map((d,i)=&gt;`&lt;section class=&quot;d2-day&quot;&gt;&lt;div class=&quot;d2-day-head&quot;&gt;&lt;strong&gt;${ptDays[i]}&lt;/strong&gt;&lt;span&gt;${d.duration===&#x27;rest&#x27;?&#x27;Rest day&#x27;:d.duration+&#x27; min&#x27;}&lt;/span&gt;${d2Button(&#x27;&lt;span&gt;&lt;/span&gt;&#x27;,&#x27;day&#x27;,`data-index=&quot;${i}&quot; role=&quot;switch&quot; aria-label=&quot;Train on ${ptDays[i]}&quot; aria-checked=&quot;${d.duration!==&#x27;rest&#x27;}&quot;`,&#x27;pt-switch&#x27;)}&lt;/div&gt;${d.duration!==&#x27;rest&#x27;?`&lt;div class=&quot;d2-day-details&quot;&gt;&lt;div class=&quot;d2-times&quot; role=&quot;group&quot; aria-label=&quot;${ptDays[i]} workout time&quot;&gt;${[10,20,30,40,50,60].map(n=&gt;d2Button(n+&#x27; min&#x27;,&#x27;minutes&#x27;,`data-index=&quot;${i}&quot; data-minutes=&quot;${n}&quot; aria-pressed=&quot;${Number(d.duration)===n}&quot;`,&#x27;d2-time&#x27;)).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;d2-day-head&quot;&gt;&lt;span&gt;Equipment available&lt;/span&gt;${ptButton(&#x27;&lt;span&gt;&lt;/span&gt;&#x27;,&#x27;day-equipment&#x27;,`data-pt-index=&quot;${i}&quot; role=&quot;switch&quot; aria-label=&quot;${ptDays[i]} equipment access&quot; aria-checked=&quot;${d.equipment}&quot;`,&#x27;pt-switch&#x27;)}&lt;/div&gt;&lt;/div&gt;`:&#x27;&#x27;}&lt;/section&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`);}
+function d2Review(app){const s=ptState(app);return d2Chrome(app,8,&#x27;Your plan.&lt;br&gt;Your way.&#x27;,&#x27;Review your choices before submitting the preview.&#x27;,`&lt;div class=&quot;pt-review-card&quot;&gt;${ptSummaryRow(&#x27;Fitness priorities&#x27;,ptGoals.map((n,i)=&gt;n+&#x27;: &#x27;+ptIntensity(s.goals[i])).join(&#x27;, &#x27;),&#x27;personal&#x27;)}${ptSummaryRow(&#x27;Training days&#x27;,s.days.map((d,i)=&gt;d.duration===&#x27;rest&#x27;?&#x27;&#x27;:ptDays[i]+&#x27;: &#x27;+d.duration+&#x27; min&#x27;).filter(Boolean).join(&#x27;, &#x27;),&#x27;pt-schedule&#x27;)}${ptSummaryRow(&#x27;Training level&#x27;,s.level||&#x27;Not selected&#x27;,&#x27;pt-level&#x27;)}${ptSummaryRow(&#x27;Body focus&#x27;,s.areas.join(&#x27;, &#x27;),&#x27;pt-areas&#x27;)}${ptSummaryRow(&#x27;Muscle injury&#x27;,s.muscles.join(&#x27;, &#x27;)||&#x27;None&#x27;,&#x27;pt-muscles&#x27;)}${ptSummaryRow(&#x27;Joint injury&#x27;,s.joints.join(&#x27;, &#x27;)||&#x27;None&#x27;,&#x27;pt-joints&#x27;)}${ptSummaryRow(&#x27;Equipment&#x27;,s.gear.join(&#x27;, &#x27;)||&#x27;None&#x27;,&#x27;pt-equipment&#x27;)}${ptSummaryRow(&#x27;Trainer&#x27;,s.trainer||&#x27;Not selected&#x27;,&#x27;pt-trainer&#x27;)}&lt;/div&gt;&lt;p class=&quot;pt-help-copy&quot;&gt;Demo selections only. No production algorithm or medical recommendations are connected.&lt;/p&gt;`);}
+function d2PhotoCard(title,sub,file,route,action=&#x27;&#x27;,attrs=&#x27;&#x27;){
+ const inside=`&lt;img src=&quot;${file===&#x27;new-mum&#x27;?photo:&#x27;assets/&#x27;+file}&quot; alt=&quot;&quot;/&gt;&lt;span&gt;&lt;strong&gt;${title}&lt;/strong&gt;&lt;small&gt;${sub}&lt;/small&gt;&lt;/span&gt;`;
+ return action?d2Button(inside,action,attrs,&#x27;d2-photo-card&#x27;):b(inside,route,&#x27;d2-photo-card&#x27;);
+}
+function d2RunLanding(){return rbWrap(rbHeader(&#x27;Race &amp;&lt;br&gt;Non-Race Events&#x27;,&#x27;home&#x27;,&#x27;Choose a plan, or simply use the tracker.&#x27;)+`&lt;div class=&quot;d2-photo-grid&quot;&gt;${d2PhotoCard(&#x27;Non Race&#x27;,&#x27;Run at your own pace&#x27;,&#x27;pt-motion-runner-male-v7.png&#x27;,&#x27;nonrace&#x27;)}${d2PhotoCard(&#x27;Race&#x27;,&#x27;Train for a distance&#x27;,&#x27;pt-running-track-v3.png&#x27;,&#x27;rb-distances&#x27;)}&lt;/div&gt;&lt;section class=&quot;d2-track&quot;&gt;&lt;h2&gt;Just here to run?&lt;/h2&gt;&lt;p&gt;Track Only lets you start without a programme.&lt;/p&gt;${rbButton(&#x27;Track Only&#x27;,&#x27;tracker-open&#x27;,&#x27;&#x27;,&#x27;pt-primary&#x27;)}&lt;/section&gt;`);}
+function d2Nonrace(){return rbWrap(rbHeader(&#x27;Non-Race&lt;br&gt;Events&#x27;,&#x27;run&#x27;,&#x27;Choose your starting point.&#x27;)+`&lt;div class=&quot;d2-photo-grid&quot;&gt;${d2PhotoCard(&#x27;Free Run&#x27;,&#x27;No plan required&#x27;,&#x27;pt-motion-runner-male-v7.png&#x27;,&#x27;&#x27;,&#x27;free&#x27;)}${d2PhotoCard(&#x27;Sofa To So Fit&#x27;,&#x27;Build up from the start&#x27;,&#x27;pt-running-track-v3.png&#x27;,&#x27;&#x27;,&#x27;sofa&#x27;)}&lt;/div&gt;`);}
+function d2Mums(){return `&lt;div class=&quot;pt-flow d2-flow&quot;&gt;${head(&#x27;Your next chapter.&lt;br&gt;Your own pace.&#x27;,&#x27;Both options begin with your fitness priorities.&#x27;,&#x27;home&#x27;,&#x27;Pregnancy &amp; New Mums&#x27;)}&lt;div class=&quot;d2-photo-grid&quot;&gt;${d2PhotoCard(&#x27;Pregnant Women&#x27;,&#x27;Build my programme&#x27;,&#x27;pt-movement-mums-v1.png&#x27;,&#x27;&#x27;,&#x27;maternity&#x27;,&#x27;data-kind=&quot;pregnant&quot;&#x27;)}${d2PhotoCard(&#x27;New Mums&#x27;,&#x27;Build my programme&#x27;,&#x27;new-mum&#x27;,&#x27;&#x27;,&#x27;maternity&#x27;,&#x27;data-kind=&quot;new-mum&quot;&#x27;)}&lt;/div&gt;&lt;/div&gt;`;}
+function d2AfterRun(app){const s=d2State(app);return `&lt;div class=&quot;pt-flow d2-flow&quot;&gt;${head(&#x27;A little care.&lt;br&gt;More confidence.&#x27;,&#x27;Tell us where you need support.&#x27;,&#x27;run&#x27;,&#x27;After your run&#x27;)}&lt;div class=&quot;sh-panel&quot;&gt;&lt;h2&gt;Are you injured right now?&lt;/h2&gt;&lt;p&gt;One question at a time.&lt;/p&gt;${d2Button(&#x27;Yes, I am&#x27;,&#x27;injured&#x27;,&#x27;data-answer=&quot;yes&quot;&#x27;)}${d2Button(&#x27;No, I’m not&#x27;,&#x27;injured&#x27;,&#x27;data-answer=&quot;no&quot;&#x27;,&#x27;pt-level&#x27;)}&lt;/div&gt;&lt;/div&gt;`;}
+function d2RunInjury(app,joint){const s=d2State(app),selected=joint?s.runJoints:s.runMuscles;return `&lt;div class=&quot;pt-flow d2-flow&quot;&gt;${head(joint?&#x27;Joint injury.&lt;br&gt;A better fit.&#x27;:&#x27;Muscle injury.&lt;br&gt;Move with care.&#x27;,&#x27;Select at most one area. Leave empty if none.&#x27;,joint?&#x27;d2-run-muscles&#x27;:&#x27;d2-after-run&#x27;,&#x27;After your run&#x27;)}${joint?`&lt;div class=&quot;pt-joint-grid&quot;&gt;${ptJoints.map((j,i)=&gt;d2Button(`&lt;span class=&quot;pt-joint-art&quot;&gt;${ptJointArtwork(j)}&lt;/span&gt;&lt;strong&gt;${j}&lt;/strong&gt;`, &#x27;run-joint&#x27;,`data-value=&quot;${j}&quot; aria-pressed=&quot;${selected.includes(j)}&quot;`,&#x27;pt-joint&#x27;)).join(&#x27;&#x27;)}&lt;/div&gt;`:`&lt;div class=&quot;pt-body-panel&quot;&gt;&lt;div class=&quot;pt-body-pair&quot;&gt;${ptBodyFigure(selected,false,true)}${ptBodyFigure(selected,true,true)}&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;pt-area-chips&quot;&gt;${ptAreas.map(a=&gt;d2Button(a,&#x27;run-muscle&#x27;,`data-value=&quot;${a}&quot; aria-pressed=&quot;${selected.includes(a)}&quot;`,&#x27;pt-area-chip&#x27;)).join(&#x27;&#x27;)}&lt;/div&gt;`}&lt;p class=&quot;pt-help-copy&quot;&gt;${selected.length} of 1 selected&lt;/p&gt;&lt;div class=&quot;pt-error&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;${b(&#x27;Next&#x27;,joint?&#x27;d2-programme&#x27;:&#x27;d2-run-joints&#x27;,&#x27;pt-primary&#x27;)}&lt;/div&gt;`;}
+function d2Programme(app){const s=d2State(app);return `&lt;div class=&quot;pt-flow d2-flow&quot;&gt;${head(&#x27;Your programme.&lt;br&gt;Your way.&#x27;,&#x27;Choose one option to continue.&#x27;,&#x27;d2-run-joints&#x27;,&#x27;After your run&#x27;)}&lt;div class=&quot;pt-levels&quot;&gt;${[&#x27;S&amp;C exercises&#x27;,&#x27;Stretches&#x27;].map(n=&gt;d2Button(&#x27;&lt;span&gt;&lt;strong&gt;&#x27;+n+&#x27;&lt;/strong&gt;&lt;small&gt;&#x27;+(n===&#x27;Stretches&#x27;?&#x27;Mobility and flexibility&#x27;:&#x27;Strength and conditioning&#x27;)+&#x27;&lt;/small&gt;&lt;/span&gt;&#x27;,&#x27;programme&#x27;,`data-value=&quot;${n}&quot; aria-pressed=&quot;${s.programme===n}&quot;`,&#x27;pt-level&#x27;)).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;pt-error&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;${d2Button(&#x27;Continue&#x27;,&#x27;routines&#x27;,&#x27;&#x27;,&#x27;pt-primary&#x27;)}&lt;/div&gt;`;}
+const d2RoutineNames=[&#x27;Gentle start&#x27;,&#x27;Steady rhythm&#x27;,&#x27;More variety&#x27;];
+function d2Routines(app){const s=d2State(app);return `&lt;div class=&quot;pt-flow d2-flow&quot;&gt;${head(&#x27;Choose your&lt;br&gt;routine.&#x27;,s.programme+&#x27; · Three preview options.&#x27;,&#x27;d2-programme&#x27;,&#x27;After your run&#x27;)}&lt;p class=&quot;pt-help-copy&quot;&gt;Illustrative choices for team review. Approved exercises and suitability rules are not connected.&lt;/p&gt;&lt;div class=&quot;pt-levels&quot;&gt;${d2RoutineNames.map((n,i)=&gt;d2Button(`&lt;strong&gt;${n}&lt;/strong&gt;&lt;small&gt;${i===2?&#x27;6&#x27;:&#x27;5&#x27;} movement placements&lt;/small&gt;`,&#x27;routine&#x27;,`data-index=&quot;${i}&quot; aria-pressed=&quot;${s.routine===n}&quot;`,&#x27;pt-level&#x27;)).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;pt-error&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;${d2Button(&#x27;View routine&#x27;,&#x27;routine-detail&#x27;,&#x27;&#x27;,&#x27;pt-primary&#x27;)}&lt;/div&gt;`;}
+function d2RoutineDetail(app){const s=d2State(app);return `&lt;div class=&quot;pt-flow d2-flow&quot;&gt;${head(s.routine||&#x27;Choose a routine&#x27;,s.programme+&#x27; preview&#x27;,&#x27;d2-routines&#x27;,&#x27;Routine overview&#x27;)}&lt;p class=&quot;sh-sub&quot;&gt;Selected areas: ${[...s.runMuscles,...s.runJoints].join(&#x27;, &#x27;)||&#x27;None reported&#x27;}.&lt;/p&gt;&lt;p class=&quot;pt-help-copy&quot;&gt;No personalised prescription is generated. These are placements for the approved exercise library.&lt;/p&gt;&lt;div class=&quot;pt-levels&quot;&gt;${Array.from({length:s.routine===d2RoutineNames[2]?6:5},(_,i)=&gt;`&lt;div class=&quot;sh-panel&quot;&gt;&lt;strong&gt;Movement ${i+1}&lt;/strong&gt;&lt;p&gt;Exercise and video pending team approval&lt;/p&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;${b(&#x27;Back to Run &amp; Become&#x27;,&#x27;run&#x27;,&#x27;pt-primary&#x27;)}&lt;/div&gt;`;}
+function d2Activity(app,runOnly=false){const s=d2State(app),rows=runOnly?momentumActivity.filter(a=&gt;a.kind===&#x27;Run&#x27;):s.activity===&#x27;run&#x27;?momentumActivity.filter(a=&gt;a.kind===&#x27;Run&#x27;):momentumActivity;return `&lt;div class=&quot;pt-flow d2-flow&quot;&gt;${head(runOnly?&#x27;Your run log.&#x27;:&#x27;Your activity.&#x27;, &#x27;Sample history · Not connected to an account.&#x27;,&#x27;home&#x27;,runOnly?&#x27;Run Log&#x27;:&#x27;Activity Tracker&#x27;)}${!runOnly?`&lt;div class=&quot;sh-segment&quot;&gt;${d2Button(&#x27;All activity&#x27;,&#x27;activity&#x27;,&#x27;data-filter=&quot;all&quot; aria-pressed=&quot;&#x27;+(s.activity===&#x27;all&#x27;)+&#x27;&quot;&#x27;,&#x27;pt-angle&#x27;)}${d2Button(&#x27;Runs&#x27;,&#x27;activity&#x27;,&#x27;data-filter=&quot;run&quot; aria-pressed=&quot;&#x27;+(s.activity===&#x27;run&#x27;)+&#x27;&quot;&#x27;,&#x27;pt-angle&#x27;)}&lt;/div&gt;`:&#x27;&#x27;}${momentumStats(app)}${momentumActivityRows(rows)}${b(&#x27;Track Only&#x27;,&#x27;rb-tracker&#x27;,&#x27;pt-primary&#x27;)}&lt;/div&gt;`;}
+function d2Subscription(){return `&lt;div class=&quot;pt-flow d2-flow&quot;&gt;${head(&#x27;Premium.&lt;br&gt;To be agreed.&#x27;,&#x27;Subscription planning for team review.&#x27;,&#x27;home&#x27;,&#x27;Subscriptions&#x27;)}&lt;div class=&quot;sh-panel&quot;&gt;&lt;h2&gt;Confirmed design concepts&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Calories and minutes have a lock/blur preview.&lt;/li&gt;&lt;li&gt;Track Only is available without a training plan.&lt;/li&gt;&lt;li&gt;A mileage reward and monthly online session have been proposed.&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div class=&quot;sh-panel&quot;&gt;&lt;h2&gt;Decisions still needed&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Free access: forever or time limited?&lt;/li&gt;&lt;li&gt;Trial duration, pricing and final Premium entitlements.&lt;/li&gt;&lt;li&gt;Mileage threshold, renewal rules and session eligibility.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;No billing or entitlement is activated in this prototype.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`;}
+function d2Screen(app,base,value){
+ if(!isDesignTwo(app))return null;d2State(app);
+ if(base===&#x27;personal&#x27;)return d2Goals(app);
+ if(base===&#x27;pt-schedule&#x27;)return d2Schedule(app);
+ if(base===&#x27;pt-review&#x27;)return d2Review(app);
+ if(base===&#x27;run&#x27;)return d2RunLanding();
+ if(base===&#x27;nonrace&#x27;)return d2Nonrace();
+ if(base===&#x27;mums&#x27;)return d2Mums();
+ if(base===&#x27;rehab-onboarding&#x27;){d2State(app).entry=&#x27;injury&#x27;;d2State(app).origin=&#x27;home&#x27;;app.route=&#x27;pt-joints&#x27;;return ptJointsScreen(app);}
+ if(base===&#x27;d2-after-run&#x27;)return d2AfterRun(app);
+ if(base===&#x27;d2-run-muscles&#x27;||base===&#x27;d2-run-joints&#x27;)return d2RunInjury(app,base===&#x27;d2-run-joints&#x27;);
+ if(base===&#x27;d2-programme&#x27;)return d2Programme(app);
+ if(base===&#x27;d2-routines&#x27;)return d2Routines(app);
+ if(base===&#x27;d2-routine&#x27;)return d2RoutineDetail(app);
+ if(base===&#x27;rb-summary&#x27;||base===&#x27;rb-tracker-summary&#x27;)return (base===&#x27;rb-summary&#x27;?rbSummaryScreen(app):rbTrackerSummary(app))+`&lt;div class=&quot;d2-after-action&quot;&gt;${b(&#x27;Continue to post-run check-in&#x27;,&#x27;d2-after-run&#x27;,&#x27;pt-primary&#x27;)}&lt;/div&gt;`;
+ if([&#x27;history&#x27;,&#x27;momentum-history&#x27;,&#x27;progress&#x27;].includes(base))return d2Activity(app,base===&#x27;history&#x27;);
+ if(base===&#x27;premium&#x27;||base===&#x27;subscription&#x27;)return d2Subscription();
+ if(base===&#x27;pt-week&#x27;)return ptWeekScreen(app).replace(/50–60 mins/g,&#x27;Scheduled workout&#x27;).replace(&#x27;data-go=&quot;personal&quot;&#x27;,&#x27;data-d2-action=&quot;edit-plan&quot;&#x27;);
+ if(base===&#x27;pt-day&#x27;){const n=Number(value);return ptDayScreen(app,value).replace(/50–60 mins/g,(ptState(app).days[n]?.duration||&#x27;&#x27;)+&#x27; min&#x27;);}
+ return null;
+}
+function d2Handle(app,target){
+ if(!isDesignTwo(app))return false;const s=d2State(app),p=ptState(app),d=target.dataset,a=d.d2Action;
+ if(!a){if(d.go===&#x27;personal&#x27;&amp;&amp;[&#x27;home&#x27;,&#x27;pt-week&#x27;].includes(app.route)){s.entry=&#x27;personal&#x27;;s.origin=&#x27;home&#x27;;}return false;}
+ if(a===&#x27;maternity&#x27;){s.entry=d.kind;s.origin=&#x27;mums&#x27;;app.route=&#x27;personal&#x27;;}
+ else if(a===&#x27;edit-plan&#x27;)app.route=d2Steps(app)[0];
+ else if(a===&#x27;close&#x27;)app.route=s.origin;
+ else if(a===&#x27;back&#x27;){const steps=d2Steps(app),i=steps.indexOf(app.route);app.route=i&gt;0?steps[i-1]:s.origin;}
+ else if(a===&#x27;day&#x27;){const i=Number(d.index);if(!Number.isInteger(i)||i&lt;0||i&gt;6)return true;const day=p.days[i];if(day.duration===&#x27;rest&#x27;)day.duration=String(s.lastMinutes[i]);else{s.lastMinutes[i]=Number(day.duration);day.duration=&#x27;rest&#x27;;day.equipment=false;}ptRedraw(app);return true;}
+ else if(a===&#x27;minutes&#x27;){const i=Number(d.index),n=Number(d.minutes);if(!Number.isInteger(i)||i&lt;0||i&gt;6||![10,20,30,40,50,60].includes(n)||p.days[i].duration===&#x27;rest&#x27;)return true;p.days[i].duration=String(n);s.lastMinutes[i]=n;ptRedraw(app);return true;}
+ else if(a===&#x27;next&#x27;||a===&#x27;submit&#x27;){const step=Number(d.step);if(!Number.isInteger(step)||step&lt;0||step&gt;8)return true;const error=ptValidate(p,step);if(error){ptError(app,error);return true;}if(a===&#x27;submit&#x27;){p.submitted=true;app.route=&#x27;pt-week&#x27;;}else{const seq=d2Steps(app);app.route=seq[seq.indexOf(app.route)+1]||&#x27;pt-review&#x27;;}}
+ else if(a===&#x27;free&#x27;){rbState(app).trackerElapsed=0;rbState(app).trackerStartedAt=0;app.route=&#x27;rb-tracker&#x27;;}
+ else if(a===&#x27;sofa&#x27;){const r=rbState(app);r.goal=&#x27;Sofa To So Fit&#x27;;r.kind=&#x27;nonrace&#x27;;app.route=&#x27;rb-setup&#x27;;}
+ else if(a===&#x27;injured&#x27;){if(![&#x27;yes&#x27;,&#x27;no&#x27;].includes(d.answer))return true;s.injured=d.answer===&#x27;yes&#x27;;app.route=s.injured?&#x27;d2-run-muscles&#x27;:&#x27;history&#x27;;}
+ else if(a===&#x27;run-muscle&#x27;||a===&#x27;run-joint&#x27;){const field=a===&#x27;run-muscle&#x27;?&#x27;runMuscles&#x27;:&#x27;runJoints&#x27;;const result=ptToggleSelection(s[field],d.value,a===&#x27;run-muscle&#x27;?ptAreas:ptJoints,1);if(result.error){ptError(app,result.error);return true;}s[field]=result.values;ptRedraw(app);return true;}
+ else if(a===&#x27;programme&#x27;){if(![&#x27;S&amp;C exercises&#x27;,&#x27;Stretches&#x27;].includes(d.value))return true;s.programme=d.value;s.routine=&#x27;&#x27;;ptRedraw(app);return true;}
+ else if(a===&#x27;routines&#x27;){if(!s.programme){ptError(app,&#x27;Choose S&amp;C exercises or Stretches to continue.&#x27;);return true;}app.route=&#x27;d2-routines&#x27;;}
+ else if(a===&#x27;routine&#x27;){const i=Number(d.index);if(!Number.isInteger(i)||i&lt;0||i&gt;2)return true;s.routine=d2RoutineNames[i];ptRedraw(app);return true;}
+ else if(a===&#x27;routine-detail&#x27;){if(!s.routine){ptError(app,&#x27;Choose a routine to continue.&#x27;);return true;}app.route=&#x27;d2-routine&#x27;;}
+ else if(a===&#x27;activity&#x27;){if(![&#x27;all&#x27;,&#x27;run&#x27;].includes(d.filter))return true;s.activity=d.filter;ptRedraw(app);return true;}
+ else return false;
+ render(app);return true;
+}
+function d2Input(app,target){if(!isDesignTwo(app)||target.dataset.d2Input!==&#x27;goal&#x27;)return false;const i=Number(target.dataset.index),n=Number(target.value);if(!Number.isInteger(i)||i&lt;0||i&gt;=ptGoals.length||!Number.isFinite(n))return true;const value=Math.round(Math.max(0,Math.min(100,n))/10)*10;ptState(app).goals[i]=value;target.value=String(value);target.setAttribute?.(&#x27;aria-valuetext&#x27;,ptIntensity(value));const output=target.parentElement?.querySelector(&#x27;output&#x27;);if(output)output.textContent=ptIntensity(value);return true;}
+
 const prior=window.openai?.widgetState?.modelContent||{};
 function persist(app){window.openai?.setWidgetState?.({modelContent:{design:app.design,screen:app.route},privateContent:{}})?.catch(()=&gt;{});}
 function b(label,route,cls=&#x27;sh-primary&#x27;){return `&lt;button type=&quot;button&quot; class=&quot;${cls} cursor-interaction&quot; data-go=&quot;${route}&quot;&gt;${label}&lt;/button&gt;`;}
@@ -2848,7 +3063,7 @@ const momentumActivity = [
 function momentumTotals(activity){
  return activity.reduce((total,item)=&gt;({sessions:total.sessions+1,minutes:total.minutes+item.minutes,km:Math.round((total.km+item.km)*10)/10}),{sessions:0,minutes:0,km:0});
 }
-function momentumAccess(app){return app?.premiumPreview||([&#x27;momentum-premium&#x27;,&#x27;momentum-glass&#x27;].includes(app?.design)?&#x27;expired&#x27;:&#x27;free-month&#x27;);}
+function momentumAccess(app){return app?.premiumPreview||([&#x27;momentum-premium&#x27;,&#x27;momentum-glass&#x27;,&#x27;momentum-design2&#x27;].includes(app?.design)?&#x27;expired&#x27;:&#x27;free-month&#x27;);}
 function momentumStats(app){
  const total=momentumTotals(momentumActivity),locked=momentumAccess(app)===&#x27;expired&#x27;;
  const stat=(label,value)=&gt;`&lt;div&gt;&lt;dt&gt;${label}&lt;/dt&gt;&lt;dd${locked?&#x27; class=&quot;sh-premium-locked&quot; aria-label=&quot;&#x27;+label+&#x27; locked&quot;&#x27;:&#x27;&#x27;}&gt;${locked?&#x27;&lt;span class=&quot;sh-stat-blur&quot; aria-hidden=&quot;true&quot;&gt;&#x27;+value+&#x27;&lt;/span&gt;&lt;span class=&quot;sh-stat-lock&quot; aria-hidden=&quot;true&quot;&gt;&#x27;+icon(&#x27;lock-keyhole&#x27;)+&#x27;&lt;/span&gt;&#x27;:value}&lt;/dd&gt;&lt;/div&gt;`;
@@ -2893,6 +3108,7 @@ function ptValidate(state,step){
 }
 function ptButton(label,action,attrs=&#x27;&#x27;,cls=&#x27;pt-choice&#x27;){return `&lt;button type=&quot;button&quot; class=&quot;${cls} cursor-interaction&quot; data-pt-action=&quot;${action}&quot; ${attrs}&gt;${label}&lt;/button&gt;`;}
 function ptChrome(app,step,title,description,content){
+ if(isDesignTwo(app))return d2Chrome(app,step,title,description,content);
  const state=ptState(app),rehab=state.entry===&#x27;rehab&#x27;&amp;&amp;[4,5].includes(step),back=rehab?(step===4?&#x27;rehab-onboarding&#x27;:&#x27;pt-muscles&#x27;):step?ptSteps[step-1]:&#x27;home&#x27;;
  return `&lt;div class=&quot;pt-flow&quot;&gt;&lt;div class=&quot;pt-backline&quot;&gt;${b(icon(&#x27;chevron-left&#x27;)+&#x27; Back&#x27;,back,&#x27;pt-back&#x27;)}&lt;span&gt;Personal Trainer&lt;/span&gt;${b(&#x27;&lt;span class=&quot;pt-sr&quot;&gt;Close setup&lt;/span&gt;&#x27;+icon(&#x27;x&#x27;),&#x27;home&#x27;,&#x27;pt-close&#x27;)}&lt;/div&gt;&lt;div class=&quot;pt-progress-meta&quot;&gt;&lt;span&gt;${ptStepNames[step]}&lt;/span&gt;&lt;span&gt;Step ${rehab?step-3:step+1} of ${rehab?2:9}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;pt-progress&quot; role=&quot;progressbar&quot; aria-label=&quot;Personal Trainer setup&quot; aria-valuemin=&quot;1&quot; aria-valuemax=&quot;${rehab?2:9}&quot; aria-valuenow=&quot;${rehab?step-3:step+1}&quot;&gt;${(rehab?ptSteps.slice(4,6):ptSteps).map((_,i)=&gt;`&lt;span class=&quot;${i&lt;=(rehab?step-4:step)?&#x27;is-done&#x27;:&#x27;&#x27;}&quot;&gt;&lt;/span&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;pt-heading&quot;&gt;&lt;h1&gt;${title}&lt;/h1&gt;&lt;p&gt;${description}&lt;/p&gt;&lt;/div&gt;${content}&lt;div class=&quot;pt-error&quot; role=&quot;alert&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;&lt;div class=&quot;pt-actions&quot;&gt;${ptButton((step===8?&#x27;Submit &amp; view my week&#x27;:&#x27;Next&#x27;)+&#x27; &#x27;+icon(&#x27;arrow-right&#x27;),step===8?&#x27;submit&#x27;:&#x27;next&#x27;,`data-pt-step=&quot;${step}&quot;`,&#x27;pt-primary&#x27;)}&lt;p&gt;Design preview · Your account stays unchanged&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`;
 }
@@ -3107,7 +3323,7 @@ function cleanSessionHome(app,trainerImage,runnerImage){
 }
 
 // Premium is a visual concept; programme, injury and access flows are shared with Session.
-function isSessionApp(app){return [&#x27;momentum-session&#x27;,&#x27;momentum-premium&#x27;,&#x27;momentum-glass&#x27;].includes(app.design);}
+function isSessionApp(app){return [&#x27;momentum-session&#x27;,&#x27;momentum-premium&#x27;,&#x27;momentum-glass&#x27;,&#x27;momentum-design2&#x27;].includes(app.design);}
 function premiumSessionHome(app,trainerImage,runnerImage){
  const ready=app.pt?.submitted;
  return `&lt;div class=&quot;mp-home mp-dashboard mp-atelier sh-session-refined&quot;&gt;
@@ -3128,12 +3344,12 @@ function premiumMovement(){return `&lt;section class=&quot;mp-onboarding-section
 
 function premiumTheme(app){return app.appearance||(app.design===&#x27;momentum-glass&#x27;?&#x27;light&#x27;:&#x27;dark&#x27;);}
 function premiumThemeControl(app){
- if(![&#x27;momentum-premium&#x27;,&#x27;momentum-glass&#x27;].includes(app.design))return b(icon(&#x27;bookmark&#x27;),&#x27;saved&#x27;,&#x27;sh-iconbtn&#x27;);
+ if(![&#x27;momentum-premium&#x27;,&#x27;momentum-glass&#x27;,&#x27;momentum-design2&#x27;].includes(app.design))return b(icon(&#x27;bookmark&#x27;),&#x27;saved&#x27;,&#x27;sh-iconbtn&#x27;);
  return b(icon(&#x27;bookmark&#x27;),&#x27;saved&#x27;,&#x27;sh-iconbtn&#x27;)+`&lt;div class=&quot;mp-theme-switch&quot; role=&quot;group&quot; aria-label=&quot;Colour mode&quot;&gt;${[&#x27;light&#x27;,&#x27;dark&#x27;].map(mode=&gt;`&lt;button type=&quot;button&quot; class=&quot;mp-theme-option cursor-interaction&quot; data-theme-mode=&quot;${mode}&quot; aria-label=&quot;${mode===&#x27;light&#x27;?&#x27;Light&#x27;:&#x27;Dark&#x27;} mode&quot; aria-pressed=&quot;${premiumTheme(app)===mode}&quot;&gt;${mode===&#x27;light&#x27;?&#x27;Light&#x27;:&#x27;Dark&#x27;}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`;
 }
-function premiumApplyTheme(app){if([&#x27;momentum-premium&#x27;,&#x27;momentum-glass&#x27;].includes(app.design))app.el.classList?.toggle(&#x27;sh-glass-concept&#x27;,premiumTheme(app)===&#x27;light&#x27;);}
+function premiumApplyTheme(app){if([&#x27;momentum-premium&#x27;,&#x27;momentum-glass&#x27;,&#x27;momentum-design2&#x27;].includes(app.design))app.el.classList?.toggle(&#x27;sh-glass-concept&#x27;,premiumTheme(app)===&#x27;light&#x27;);}
 function premiumHandleTheme(app,target){
- if(![&#x27;momentum-premium&#x27;,&#x27;momentum-glass&#x27;].includes(app.design)||![&#x27;light&#x27;,&#x27;dark&#x27;].includes(target?.dataset?.themeMode))return false;
+ if(![&#x27;momentum-premium&#x27;,&#x27;momentum-glass&#x27;,&#x27;momentum-design2&#x27;].includes(app.design)||![&#x27;light&#x27;,&#x27;dark&#x27;].includes(target?.dataset?.themeMode))return false;
  const top=app.el.querySelector(&#x27;.sh-main&#x27;)?.scrollTop||0;
  app.appearance=target.dataset.themeMode;render(app);
  const main=app.el.querySelector(&#x27;.sh-main&#x27;);if(main)main.scrollTop=top;
@@ -3150,7 +3366,7 @@ function momentumHomeVariation(app){
  const trainerCTA=b(&#x27;Build my programme &#x27;+icon(&#x27;arrow-up-right&#x27;),&#x27;personal&#x27;,&#x27;sh-option-cta&#x27;);
  const runnerCTA=b(&#x27;Explore run plans &#x27;+icon(&#x27;arrow-up-right&#x27;),&#x27;run&#x27;,&#x27;sh-option-cta&#x27;);
  const tail=momentumHomeTail();
- if([&#x27;momentum-premium&#x27;,&#x27;momentum-glass&#x27;].includes(app.design))return premiumSessionHome(app,trainerImage,runnerImage);
+ if([&#x27;momentum-premium&#x27;,&#x27;momentum-glass&#x27;,&#x27;momentum-design2&#x27;].includes(app.design))return premiumSessionHome(app,trainerImage,runnerImage);
  if(app.design===&#x27;momentum-duo&#x27;)return `&lt;div class=&quot;sh-duo-home&quot;&gt;&lt;div class=&quot;sh-option-intro&quot;&gt;&lt;div class=&quot;sh-eyebrow&quot;&gt;Good to see you, Sumit&lt;/div&gt;&lt;h1&gt;Two paths.&lt;br&gt;One stronger you.&lt;/h1&gt;&lt;p&gt;Choose what moves you today.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;sh-duo-grid&quot; aria-label=&quot;Featured programmes&quot;&gt;&lt;section class=&quot;sh-duo-card&quot; data-feature=&quot;personal&quot; aria-labelledby=&quot;${app.design}-trainer-title&quot;&gt;${trainerImage}&lt;div class=&quot;sh-duo-copy&quot;&gt;&lt;span class=&quot;sh-option-kicker&quot;&gt;Train your way&lt;/span&gt;&lt;h2 id=&quot;${app.design}-trainer-title&quot;&gt;Personal&lt;br&gt;Trainer&lt;/h2&gt;&lt;p&gt;Built around&lt;br&gt;your goals.&lt;/p&gt;${trainerCTA}&lt;/div&gt;&lt;/section&gt;&lt;section class=&quot;sh-duo-card sh-duo-run&quot; data-feature=&quot;run&quot; aria-labelledby=&quot;${app.design}-run-title&quot;&gt;${runnerImage}&lt;div class=&quot;sh-duo-copy&quot;&gt;&lt;span class=&quot;sh-option-kicker&quot;&gt;Find your stride&lt;/span&gt;&lt;h2 id=&quot;${app.design}-run-title&quot;&gt;Run &amp;&lt;br&gt;Become&lt;/h2&gt;&lt;p&gt;Your pace.&lt;br&gt;Your next chapter.&lt;/p&gt;${runnerCTA}&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;${tail}&lt;/div&gt;`;
  if(app.design===&#x27;momentum-editorial&#x27;)return `&lt;div class=&quot;sh-editorial-home&quot;&gt;&lt;div class=&quot;sh-editorial-mast&quot;&gt;&lt;span&gt;The movement edit&lt;/span&gt;&lt;span&gt;Made for you ${icon(&#x27;arrow-up-right&#x27;)}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;sh-option-intro&quot;&gt;&lt;h1&gt;MOVE WITH&lt;br&gt;PURPOSE&lt;span&gt;.&lt;/span&gt;&lt;/h1&gt;&lt;/div&gt;&lt;div class=&quot;sh-editorial-features&quot; aria-label=&quot;Featured programmes&quot;&gt;&lt;section class=&quot;sh-editorial-trainer&quot; data-feature=&quot;personal&quot; aria-labelledby=&quot;${app.design}-trainer-title&quot;&gt;&lt;div class=&quot;sh-editorial-photo&quot;&gt;${trainerImage}&lt;span class=&quot;sh-editorial-caption&quot;&gt;Training, on your terms&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;sh-editorial-body&quot;&gt;&lt;h2 id=&quot;${app.design}-trainer-title&quot;&gt;Personal Trainer&lt;/h2&gt;&lt;p&gt;A programme shaped around your goals.&lt;/p&gt;${trainerCTA}&lt;/div&gt;&lt;/section&gt;&lt;section class=&quot;sh-editorial-run&quot; data-feature=&quot;run&quot; aria-labelledby=&quot;${app.design}-run-title&quot;&gt;&lt;div class=&quot;sh-editorial-run-photo&quot;&gt;${runnerImage}&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;sh-option-kicker&quot;&gt;Go a little further&lt;/span&gt;&lt;h2 id=&quot;${app.design}-run-title&quot;&gt;Run &amp; Become&lt;/h2&gt;${runnerCTA}&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;${tail}&lt;/div&gt;`;
  return cleanSessionHome(app,trainerImage,runnerImage);
@@ -3177,6 +3393,7 @@ function home(app){
 }
 
 function renderContent(app){let route=app.route,parts=route.split(&#x27;:&#x27;),base=parts[0],value=parts.slice(1).join(&#x27;:&#x27;);
+const designTwoScreen=d2Screen(app,base,value);if(designTwoScreen!==null)return designTwoScreen;
 const runningScreen=rbScreen(app,base,value);if(runningScreen!==null)return runningScreen;
 const trainerScreen=ptScreen(app,base,value);if(trainerScreen!==null)return trainerScreen;
 if(base===&#x27;home&#x27;)return home(app);
@@ -3240,9 +3457,9 @@ function render(app){premiumApplyTheme(app);const base=app.route.split(&#x27;:&#
 &lt;/svg&gt;&lt;/button&gt;${premiumThemeControl(app)}${b(&#x27;SR&#x27;,&#x27;profile&#x27;,&#x27;sh-avatar&#x27;)}&lt;/header&gt;&lt;main class=&quot;sh-main&quot;&gt;${renderContent(app)}&lt;div class=&quot;sh-feedback&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;&lt;/main&gt;&lt;nav class=&quot;sh-bottom&quot; aria-label=&quot;Main navigation&quot;&gt;${[[&#x27;home&#x27;,&#x27;house&#x27;,&#x27;Home&#x27;],[&#x27;history&#x27;,&#x27;footprints&#x27;,&#x27;Run history&#x27;],[&#x27;progress&#x27;,&#x27;chart-no-axes-column&#x27;,&#x27;Progress&#x27;],[&#x27;support&#x27;,&#x27;circle-help&#x27;,&#x27;Support&#x27;]].map(([r,i,t])=&gt;`&lt;button type=&quot;button&quot; class=&quot;sh-nav cursor-interaction&quot; data-go=&quot;${r}&quot; ${active===r?&#x27;aria-current=&quot;page&quot;&#x27;:&#x27;&#x27;}&gt;${icon(i)}${t}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/nav&gt;&lt;div class=&quot;sh-foot&quot;&gt;&lt;div class=&quot;sh-homebar&quot;&gt;&lt;/div&gt;&lt;/div&gt;`;app.el.querySelector(&#x27;.sh-top .sh-iconbtn&#x27;)?.setAttribute(&#x27;aria-label&#x27;,&#x27;Saved exercises&#x27;);app.el.querySelector(&#x27;.sh-top .sh-avatar&#x27;).setAttribute(&#x27;aria-label&#x27;,&#x27;Open your profile&#x27;);if(globalThis.lucide)lucide.createIcons();app.el.querySelector(&#x27;.sh-main&#x27;).scrollTop=0;}
 function notice(app,msg){app.el.querySelector(&#x27;.sh-feedback&#x27;).innerHTML=`&lt;div class=&quot;sh-toast&quot;&gt;${msg}&lt;/div&gt;`;}
 root.querySelectorAll(&#x27;.sh-app&#x27;).forEach(el=&gt;{const app={el,design:el.dataset.design,route:&#x27;home&#x27;,progress:&#x27;activity&#x27;};if(prior.design===app.design&amp;&amp;typeof prior.screen===&#x27;string&#x27;&amp;&amp;prior.screen.length&lt;100)app.route=prior.screen;apps.push(app);render(app);
-el.addEventListener(&#x27;click&#x27;,e=&gt;{let target=e.target.closest(&#x27;button&#x27;);if(!target)return;if(target.dataset.go){app.route=target.dataset.go;render(app);persist(app);return;}if(premiumHandleTheme(app,target))return;if(target.dataset.premiumState&amp;&amp;isSessionApp(app)&amp;&amp;[&#x27;free-month&#x27;,&#x27;expired&#x27;,&#x27;premium&#x27;].includes(target.dataset.premiumState)){app.premiumPreview=target.dataset.premiumState;render(app);return;}if(rbHandleAction(app,target))return;if(ptHandleAction(app,target))return;let action=target.dataset.action;if(action===&#x27;submit-form&#x27;){const form=target.closest(&#x27;form&#x27;);if(!form.checkValidity()){form.reportValidity();notice(app,&#x27;Please complete the required fields.&#x27;);return;}const type=form.dataset.form;if(type===&#x27;goals&#x27;){app.route=&#x27;session&#x27;;render(app);}else if(type===&#x27;runprefs&#x27;){app.route=&#x27;run-plan&#x27;;render(app);}else if(type===&#x27;report&#x27;)notice(app,&#x27;Message preview ready · Nothing has been sent.&#x27;);else if(type===&#x27;profile&#x27;)notice(app,&#x27;Profile changes previewed locally.&#x27;);else if(type===&#x27;aboutyou&#x27;)notice(app,&#x27;Personal setup step previewed · No account data changed.&#x27;);persist(app);return;}if(action===&#x27;play&#x27;){const playing=target.getAttribute(&#x27;aria-label&#x27;)!==&#x27;Pause preview&#x27;;target.setAttribute(&#x27;aria-label&#x27;,playing?&#x27;Pause preview&#x27;:&#x27;Play exercise preview&#x27;);target.innerHTML=icon(playing?&#x27;pause&#x27;:&#x27;play&#x27;);if(globalThis.lucide)lucide.createIcons();notice(app,playing?&#x27;Video player preview · Playback controls shown.&#x27;:&#x27;Video preview paused.&#x27;);}if(action===&#x27;pause&#x27;){let paused=target.dataset.paused!==&#x27;true&#x27;;target.dataset.paused=String(paused);target.innerHTML=icon(paused?&#x27;play&#x27;:&#x27;pause&#x27;)+(paused?&#x27; Resume preview&#x27;:&#x27; Pause preview&#x27;);if(globalThis.lucide)lucide.createIcons();}if(action===&#x27;angle&#x27;){target.parentElement.querySelectorAll(&#x27;button&#x27;).forEach(b=&gt;b.setAttribute(&#x27;aria-selected&#x27;,String(b===target)));notice(app,target.textContent+&#x27; selected.&#x27;);}if([&#x27;activity&#x27;,&#x27;photos&#x27;].includes(action)){app.progress=action;render(app);persist(app);}if(action===&#x27;add-photo&#x27;)notice(app,&#x27;Photo picker placement preview · No photos are accessed.&#x27;);if(action===&#x27;share&#x27;)notice(app,&#x27;Invitation preview: Find your kind of movement with Sport &amp; Health.&#x27;);});
-el.addEventListener(&#x27;input&#x27;,e=&gt;{if(rbHandleInput(app,e.target))return;if(ptHandleInput(app,e.target))return;if(e.target.type===&#x27;range&#x27;)e.target.previousElementSibling.querySelector(&#x27;output&#x27;).value=e.target.value+&#x27;%&#x27;;});
-el.addEventListener(&#x27;change&#x27;,e=&gt;{if(rbHandleInput(app,e.target))return;ptHandleInput(app,e.target);});
+el.addEventListener(&#x27;click&#x27;,e=&gt;{let target=e.target.closest(&#x27;button&#x27;);if(!target)return;if(d2Handle(app,target))return;if(target.dataset.go){app.route=target.dataset.go;render(app);persist(app);return;}if(premiumHandleTheme(app,target))return;if(target.dataset.premiumState&amp;&amp;isSessionApp(app)&amp;&amp;[&#x27;free-month&#x27;,&#x27;expired&#x27;,&#x27;premium&#x27;].includes(target.dataset.premiumState)){app.premiumPreview=target.dataset.premiumState;render(app);return;}if(rbHandleAction(app,target))return;if(ptHandleAction(app,target))return;let action=target.dataset.action;if(action===&#x27;submit-form&#x27;){const form=target.closest(&#x27;form&#x27;);if(!form.checkValidity()){form.reportValidity();notice(app,&#x27;Please complete the required fields.&#x27;);return;}const type=form.dataset.form;if(type===&#x27;goals&#x27;){app.route=&#x27;session&#x27;;render(app);}else if(type===&#x27;runprefs&#x27;){app.route=&#x27;run-plan&#x27;;render(app);}else if(type===&#x27;report&#x27;)notice(app,&#x27;Message preview ready · Nothing has been sent.&#x27;);else if(type===&#x27;profile&#x27;)notice(app,&#x27;Profile changes previewed locally.&#x27;);else if(type===&#x27;aboutyou&#x27;)notice(app,&#x27;Personal setup step previewed · No account data changed.&#x27;);persist(app);return;}if(action===&#x27;play&#x27;){const playing=target.getAttribute(&#x27;aria-label&#x27;)!==&#x27;Pause preview&#x27;;target.setAttribute(&#x27;aria-label&#x27;,playing?&#x27;Pause preview&#x27;:&#x27;Play exercise preview&#x27;);target.innerHTML=icon(playing?&#x27;pause&#x27;:&#x27;play&#x27;);if(globalThis.lucide)lucide.createIcons();notice(app,playing?&#x27;Video player preview · Playback controls shown.&#x27;:&#x27;Video preview paused.&#x27;);}if(action===&#x27;pause&#x27;){let paused=target.dataset.paused!==&#x27;true&#x27;;target.dataset.paused=String(paused);target.innerHTML=icon(paused?&#x27;play&#x27;:&#x27;pause&#x27;)+(paused?&#x27; Resume preview&#x27;:&#x27; Pause preview&#x27;);if(globalThis.lucide)lucide.createIcons();}if(action===&#x27;angle&#x27;){target.parentElement.querySelectorAll(&#x27;button&#x27;).forEach(b=&gt;b.setAttribute(&#x27;aria-selected&#x27;,String(b===target)));notice(app,target.textContent+&#x27; selected.&#x27;);}if([&#x27;activity&#x27;,&#x27;photos&#x27;].includes(action)){app.progress=action;render(app);persist(app);}if(action===&#x27;add-photo&#x27;)notice(app,&#x27;Photo picker placement preview · No photos are accessed.&#x27;);if(action===&#x27;share&#x27;)notice(app,&#x27;Invitation preview: Find your kind of movement with Sport &amp; Health.&#x27;);});
+el.addEventListener(&#x27;input&#x27;,e=&gt;{if(d2Input(app,e.target))return;if(rbHandleInput(app,e.target))return;if(ptHandleInput(app,e.target))return;if(e.target.type===&#x27;range&#x27;)e.target.previousElementSibling.querySelector(&#x27;output&#x27;).value=e.target.value+&#x27;%&#x27;;});
+el.addEventListener(&#x27;change&#x27;,e=&gt;{if(d2Input(app,e.target))return;if(rbHandleInput(app,e.target))return;ptHandleInput(app,e.target);});
 el.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(app.rb?.modal&amp;&amp;e.key===&#x27;Escape&#x27;){app.rb.modal=&#x27;&#x27;;render(app);}});
 el.addEventListener(&#x27;submit&#x27;,e=&gt;{e.preventDefault();const type=e.target.dataset.form;if(type===&#x27;goals&#x27;){app.route=&#x27;session&#x27;;render(app);}else if(type===&#x27;runprefs&#x27;){app.route=&#x27;run-plan&#x27;;render(app);}else if(type===&#x27;report&#x27;)notice(app,&#x27;Message preview ready · Nothing has been sent.&#x27;);else if(type===&#x27;profile&#x27;)notice(app,&#x27;Profile changes previewed locally.&#x27;);else if(type===&#x27;aboutyou&#x27;)notice(app,&#x27;Personal setup step previewed · No account data changed.&#x27;);persist(app);});
 if(globalThis.Tweak){const s={screen:&#x27;Home&#x27;,rounded:22};let lastScreen=s.screen;const tw=new Tweak({container:el,onChange:()=&gt;{el.style.setProperty(&#x27;--sh-radius&#x27;,s.rounded+&#x27;px&#x27;);let index=screenNames.indexOf(s.screen);if(index&gt;=0&amp;&amp;s.screen!==lastScreen){lastScreen=s.screen;app.route=screenRoutes[index];render(app);}}});tw.addSelect(s,&#x27;screen&#x27;,{label:&#x27;Preview screen&#x27;,options:screenNames});tw.addSlider(s,&#x27;rounded&#x27;,{label:&#x27;Card corners&#x27;,min:8,max:32,unit:&#x27;px&#x27;});}
